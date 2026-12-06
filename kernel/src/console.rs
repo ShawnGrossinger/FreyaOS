@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! console.rs — the kernel's side of the console driver (Entries 20, 21).
 //!
 //! The screen used to be the kernel's: it drew the log, scrolled it back,

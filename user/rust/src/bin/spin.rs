@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! spin — runs until it is stopped (Entry 24).
 //!
 //! It never makes a system call after its first line, so it never gives the

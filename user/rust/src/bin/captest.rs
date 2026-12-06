@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! captest — the kernel's self-tests of spawn, endpoint and mint (Entry 21).
 //!
 //! The argument picks a test; the exit code has one bit per check that

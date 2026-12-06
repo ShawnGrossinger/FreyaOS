@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! audit_chain.rs — what an audit entry is, and what it means for a chain
 //! of them to verify (Entry 32; manifesto Section V).
 //!

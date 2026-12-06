@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
 /* user.ld — layout of a FreyaOS user program written in Rust (Entry 20).
  * The same places as every NASM program (kernel/src/process.rs):
  *

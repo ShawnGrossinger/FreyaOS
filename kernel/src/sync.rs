@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! sync.rs — a mutex for kernel code that runs in task context.
 //!
 //! cpu::without_interrupts is the right lock for a handful of instructions

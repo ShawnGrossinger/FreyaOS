@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! selftest.rs — one tally for every boot-time self-test.
 //!
 //! Each check prints its own description, then calls `verdict()`, which

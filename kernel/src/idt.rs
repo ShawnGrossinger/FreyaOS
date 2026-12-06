@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! idt.rs — Interrupt Descriptor Table and CPU exception reporting.
 //!
 //! Pieces:

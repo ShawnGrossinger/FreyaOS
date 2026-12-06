@@ -1,3 +1,4 @@
+; SPDX-License-Identifier: GPL-2.0-or-later
 ; ---------------------------------------------------------------------------------------------
 ; FreyjaOS - BIOS Stage 1 Bootloader (MBR, 512 bytes)
 ;

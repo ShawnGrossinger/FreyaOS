@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! lock.rs — kernel state shared between tasks and interrupt handlers,
 //! reached only through types whose soundness doesn't rest on the callers
 //! (Entry 31).

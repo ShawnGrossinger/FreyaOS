@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! sched.rs — kernel threads and a preemptive round-robin scheduler.
 //!
 //! A task is a kernel thread: its own stack, its own saved registers, a

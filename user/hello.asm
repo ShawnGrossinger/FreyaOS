@@ -1,3 +1,4 @@
+; SPDX-License-Identifier: GPL-2.0-or-later
 ; ---------------------------------------------------------------------------
 ; hello.asm — the first FreyaOS user program.
 ;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! sha1.rs — SHA-1, for checking a TPM 1.2's PCRs (Entry 33).
 //!
 //! A TPM 1.2 keeps its Platform Configuration Registers as SHA-1 values:

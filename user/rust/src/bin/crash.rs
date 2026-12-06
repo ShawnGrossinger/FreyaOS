@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! crash — tries to write into the kernel (Entry 24).
 //!
 //! The kernel's memory is mapped in every process's address space (the

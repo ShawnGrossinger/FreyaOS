@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! irq.rs — the driver model's kernel half: interrupt lines and I/O ports
 //! handed to user-space drivers through capabilities.
 //!

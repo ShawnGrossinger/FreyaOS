@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! info.rs — what a process may learn about the system (Entry 23).
 //!
 //! Two system calls, for the shell's ps, uptime, mem and caps:

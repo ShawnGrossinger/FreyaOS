@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! pic.rs — the legacy 8259 interrupt controllers, moved out of the way.
 //!
 //! Every PC still has two cascaded 8259 PICs (or an emulation of them).

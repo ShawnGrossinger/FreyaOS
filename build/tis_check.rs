@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! tis_check.rs — the kernel's TIS protocol (kernel/src/tis.rs, this very
 //! file compiled here) run against models of TPM 1.2 chips that are
 //! stricter than QEMU's (Entry 34).

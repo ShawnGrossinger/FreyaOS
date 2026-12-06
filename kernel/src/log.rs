@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! log.rs — the system log: everything the kernel and its processes print.
 //!
 //! Every byte that goes to serial (main.rs: serial_write_byte) also goes

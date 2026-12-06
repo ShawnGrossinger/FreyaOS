@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! acpi.rs — reading the firmware's ACPI tables.
 //!
 //! The firmware describes the machine in tables in memory. FreyaOS reads

@@ -1,3 +1,4 @@
+; SPDX-License-Identifier: GPL-2.0-or-later
 ; ---------------------------------------------------------------------------
 ; freya.inc — what a FreyaOS user program needs to know.
 ; Mirrors kernel/src/process.rs (layout, capability slots) and

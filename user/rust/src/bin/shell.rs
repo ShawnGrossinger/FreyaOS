@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! shell — the first shell (Entry 23): a line typed, a command run.
 //!
 //! Capabilities init gives it, and nothing else (caps lists them):

@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# The test suite on GitHub (Entry 36): every push and pull request runs
+# make test and make reproduce, as on the developer's machine, with the
+# pinned compiler from rust-toolchain.toml. The image's hash is printed,
+# so it can be compared with a local build of the same commit.
+#
+# The token here can only read. The actions are pinned by commit, as in
+# cla.yml, so what runs is what was reviewed.
+
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nasm llvm qemu-system-x86 swtpm swtpm-tools
+          qemu-system-x86_64 --version | head -1
+          nasm -v
+          swtpm --version | head -1
+          node --version
+
+      - name: The pinned compiler
+        run: |
+          rustup toolchain install nightly-2026-04-03 --profile minimal --component rust-src
+          rustc -vV
+
+      - name: make test
+        working-directory: build
+        run: make test
+
+      - name: make reproduce
+        working-directory: build
+        run: make reproduce
+
+      - name: The image
+        working-directory: build
+        run: sha256sum out/freya-os.img
+
+      - name: Keep the boot logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-logs
+          path: |
+            build/out/test/*/serial.log
+            build/out/test/*/build.log
+            build/out/test/*/cla.log
+          if-no-files-found: ignore
+          retention-days: 14

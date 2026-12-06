@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! vmm.rs — virtual memory manager: mapping 4 KiB pages.
 //!
 //! paging.rs builds the fixed boot-time mappings. This module is the

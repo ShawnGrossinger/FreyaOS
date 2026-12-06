@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // build.rs — assemble entry.asm and hand the object to the linker, and
 // gather the user programs the kernel embeds: NASM ones assembled here,
 // Rust ones built by build/Makefile.

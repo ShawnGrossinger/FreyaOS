@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! ticker — a line a second, for as long as it holds the console (Entry 25).
 //!
 //! Slot 0: the console, lent to it (by the shell, or by a relay). Each

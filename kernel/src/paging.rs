@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! paging.rs — kernel-owned page tables.
 //!
 //! Stage2 left a minimal 4-level hierarchy at 0x200000 that identity-maps

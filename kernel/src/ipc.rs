@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! ipc.rs — synchronous message passing between processes.
 //!
 //! FreyaOS is a microkernel: drivers and services are processes, and this

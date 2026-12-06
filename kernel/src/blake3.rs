@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! blake3.rs — the BLAKE3 hash, for the audit chain (Entry 32).
 //!
 //! The manifesto's default hash (Section V, 5.1). Written here rather than

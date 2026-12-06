@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! relay — lends on what it was lent (Entry 25).
 //!
 //! Slot 0: the console, lent to it. Slot 1: a Factory that starts only

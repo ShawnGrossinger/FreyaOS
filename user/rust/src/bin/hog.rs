@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! hog — takes memory until its budget says no, and keeps checking it
 //! (Entry 26).
 //!

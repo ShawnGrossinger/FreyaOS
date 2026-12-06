@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# The CLA check (Entry 36). On every pull request to main, and whenever
+# someone comments the signing sentence (or "recheck") on one, it asks the
+# people who wrote the pull request to sign the Individual CLA (docs/CLA/),
+# records their signatures on the cla-signatures branch, and sets a status
+# named CLA on the pull request. .github/cla/cla.js does the work; how is
+# explained there. build/cla_test.js tests it (make test, case cla).
+#
+# pull_request_target and issue_comment run with a token that can write to
+# this repository, even for a pull request from someone else's fork. So
+# nothing of the pull request is ever checked out, built or run here: the
+# checkout below is this repository's own main branch (what both events
+# check out when no ref is given, and checkout v7 refuses a fork's code
+# under pull_request_target anyway), and the pull request is only read
+# through the API, as data. Don't give the checkout a ref, and don't add a
+# step that runs anything from the pull request. Text from the pull request
+# or a comment is never put into a command or a script here either.
+#
+# The actions are pinned by commit, so what runs is what was reviewed;
+# both are GitHub's own. zizmor (a checker of workflows) warns about both
+# triggers, rightly in general: the ignore comments below are for the
+# reasons above.
+
+name: cla
+
+on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    types: [opened, reopened, synchronize]
+    branches: [main]
+  issue_comment: # zizmor: ignore[dangerous-triggers]
+    types: [created, edited]
+
+permissions:
+  contents: write       # the record of signatures, on the cla-signatures branch
+  pull-requests: write  # the bot's comment on the pull request
+  statuses: write       # the CLA status on the pull request's last commit
+
+jobs:
+  cla:
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event.issue.pull_request &&
+       (contains(github.event.comment.body, 'hereby sign') ||
+        contains(github.event.comment.body, 'recheck')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            await require('./.github/cla/cla.js')({ github, context, core })

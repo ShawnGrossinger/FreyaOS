@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! ps2 — the PS/2 controller driver: the keyboard, and the mouse's bytes
 //! (Entry 22; the keys for the shell since Entry 23).
 //!

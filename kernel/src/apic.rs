@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! apic.rs — the local APIC and its timer: the kernel's heartbeat.
 //!
 //! Each CPU core has a local APIC, an interrupt controller with a built-in

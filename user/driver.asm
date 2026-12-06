@@ -1,3 +1,4 @@
+; SPDX-License-Identifier: GPL-2.0-or-later
 ; ---------------------------------------------------------------------------
 ; driver.asm — a user-space driver, in miniature: one job per run.
 ;

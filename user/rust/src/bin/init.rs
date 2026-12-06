@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! init — the first process (Entry 21): it starts the drivers and the
 //! shell, and starts them again if they end.
 //!

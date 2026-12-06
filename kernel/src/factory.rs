@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! factory.rs — making processes and endpoints from user space (Entry 21).
 //!
 //! Until Entry 21 the kernel started every process itself and decided what

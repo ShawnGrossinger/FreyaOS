@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! tis.rs — talking to a TPM 1.2 through its TIS registers (Entry 34):
 //! the protocol, apart from the registers it runs over.
 //!

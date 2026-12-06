@@ -1,3 +1,4 @@
+; SPDX-License-Identifier: GPL-2.0-or-later
 ; ---------------------------------------------------------------------------
 ; ipc.asm — IPC test program: one role per run.
 ;

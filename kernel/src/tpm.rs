@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! tpm.rs — the TPM 1.2s this kernel drives, and what it may send them
 //! (Entry 33: QEMU's emulated one; Entry 34: the T430's own).
 //!

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! mem.rs — memory capabilities: lending a process physical memory.
 //!
 //! A Memory capability (cap.rs) names a run of physical pages and how they

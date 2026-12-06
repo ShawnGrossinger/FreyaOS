@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! gdt.rs — the kernel's own GDT and TSS.
 //!
 //! Until now the kernel ran on stage2's GDT (in low memory at ~0x82F8, with

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! audit_verify.rs — verify, on the build machine, an audit chain FreyaOS
 //! printed to its serial log (Entry 32).
 //!

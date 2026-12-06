@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! process.rs — user processes: a task with its own address space whose
 //! code runs in ring 3.
 //!

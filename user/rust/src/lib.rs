@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! freya — the runtime of a FreyaOS user program written in Rust (Entry 20).
 //!
 //! Everything a program needs and nothing more: the entry point, the system

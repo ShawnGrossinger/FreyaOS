@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 /// boot.rs - Boot information structures for FreyaOS.
 /// 
 /// The stage2 bootloader fills in the E820 memory map at physical address

@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-or-later
 # reproduce.sh — build FreyaOS a second time, from a copy of the tree in
 # another directory, and compare the two images (Entry 30).
 #

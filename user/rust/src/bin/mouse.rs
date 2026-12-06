@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! mouse — the PS/2 mouse driver (Entry 22). On the T430 the mouse is the
 //! TrackPoint and the touchpad: until an operating system asks for more,
 //! both talk to the PS/2 controller's second port as one ordinary mouse.

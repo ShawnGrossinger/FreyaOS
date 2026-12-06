@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
 # The compiler FreyaOS is built and tested with (Entry 30). rustup reads this
 # file here and in every directory below, so `cargo` and `rustc` in the tree
 # are this nightly whatever `rustup default` says, and `rustup update` doesn't

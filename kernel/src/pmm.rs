@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! pmm.rs — physical memory manager: the frame allocator.
 //!
 //! One bit per 4 KiB frame (0 = free, 1 = used). The bitmap is sized from

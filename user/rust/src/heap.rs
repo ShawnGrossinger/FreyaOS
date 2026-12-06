@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! heap.rs — Box, Vec and String for user programs (Entry 26).
 //!
 //! The memory comes from a Budget capability. A program names the slot

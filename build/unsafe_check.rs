@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // unsafe_check.rs — every `unsafe` in the kernel says why it is sound, or
 // the kernel doesn't build (Entry 30).
 //

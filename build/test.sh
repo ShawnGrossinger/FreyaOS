@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-or-later
 # ---------------------------------------------------------------------------
 # test.sh — build and boot FreyaOS headless in every test configuration,
 # check each run's serial output, and print a summary.
@@ -48,6 +49,8 @@ CASES=(
   "image||||"   # not booted: checks the disk image's layout (see check_image)
   "unsafe||||"  # not booted: every unsafe in the kernel has its reason (check_unsafe)
   "tis||||"     # not booted: the kernel's TIS protocol against strict model TPMs (build/tis_check.rs)
+  "spdx||||"    # not booted: every source file says its license, GPL-2.0-or-later (check_spdx)
+  "cla||||"     # not booted: the CLA check on GitHub, .github/cla/cla.js, against a pretend GitHub (build/cla_test.js)
   "boot-128M||128M|init complete - boot thread done; scheduler and timer running;;\\[user 3 'init'\\] started the console driver \\(process 4\\), the PS/2 driver \\(process 5\\), the mouse driver \\(process 6\\) and the shell \\(process 7\\);;\\[user 7 'shell'\\] shell ready: type help;;\\[console\\] process [0-9]+ \\('console'\\) draws the screen from here on;;\\[display\\] VESA graphics [0-9]+x[0-9]+, 32-bit;;reads back pixel for pixel \\(128 pixels, [0-9]+ lit, 0 wrong\\); framebuffer mapped write-combining \\(PAT entry 4\\): PASS;;self-test [0-9]+ ticks in 100 ms;;sleep 5 ticks woke after;;\\[user [0-9]+ 'hello'\\] Hello from ring 3!;;'probe' killed by vector 14 #PF;;\\[user [0-9]+ 'ipc'\\] printed for me by the log server;;driver handled 10"
   "bios-if-on|bios-if-on|128M|BIOS had left them ON after its disk calls; stage 2 turned them off\\): PASS;;self-tests: [0-9]+ passed, 0 failed"
   "dirty-ram||128M-dirty|self-tests: [0-9]+ passed, 0 failed;;init complete"
@@ -645,6 +648,23 @@ check_image() { # check_image <image>: the layout a real PC's BIOS relies on
   echo "$((size / 1048576)) MiB, MBR signature FREY, one active partition: sectors 1-$((sectors - 1)); kernel ${kernel:-?} sectors; sha256 $hash"
 }
 
+check_spdx() { # every source file starts with its license line (Entry 36)
+  # The files git tracks, or, in a copy without .git, those found (without
+  # build output); every one of the kinds that can carry a comment.
+  local tag='SPDX-License-Identifier: GPL-2.0-or-later' n=0 missing='' f files
+  files=$(cd .. && { git ls-files 2>/dev/null || find . \( -name out -o -name target -o -name .git \) -prune -o -type f -print | sed 's|^\./||'; } \
+    | grep -E '\.(rs|asm|inc|sh|ld|toml|yml|js)$|(^|/)Makefile$')
+  for f in $files; do
+    n=$((n + 1))
+    head -3 "../$f" | grep -q "$tag" || missing="$missing $f"
+  done
+  if [ -n "$missing" ]; then
+    echo "no license line in:$missing"
+    return 1
+  fi
+  echo "$n source files, each with: $tag (JSON can't hold one: its two target files are covered by LICENSE)"
+}
+
 check_unsafe() { # check_unsafe <list>: unsafe_check.rs passed (Entry 30)
   # The build fails if any unsafe lacks its SAFETY comment, so a list at
   # all means every one has one; this says how many, and how much of the
@@ -689,6 +709,28 @@ for entry in "${CASES[@]}"; do
   selected "$name" || continue
   dir="$ROOT/$name"; mkdir -p "$dir"
   printf '  %-19s building...' "$name"
+
+  # "spdx" and "cla" aren't booted (Entry 36): the license line in every
+  # source file, and the CLA check that runs on GitHub, tested here with
+  # Node.js against a pretend GitHub.
+  if [ "$name" = spdx ]; then
+    if why=$(check_spdx); then
+      printf '\r  PASS  %-19s %s\n' "$name" "$why"; pass=$((pass + 1))
+    else
+      printf '\r  FAIL  %-19s %s\n' "$name" "$why"; fail=$((fail + 1))
+    fi
+    continue
+  fi
+  if [ "$name" = cla ]; then
+    if ! command -v node > /dev/null; then
+      printf '\r  FAIL  %-19s %s\n' "$name" "Node.js isn't installed (sudo apt install nodejs)"; fail=$((fail + 1))
+    elif node cla_test.js > "$dir/cla.log" 2>&1; then
+      printf '\r  PASS  %-19s %s\n' "$name" "$(tail -1 "$dir/cla.log" | sed 's/^cla_test: //')"; pass=$((pass + 1))
+    else
+      printf '\r  FAIL  %-19s %s\n' "$name" "$(grep -m1 FAIL "$dir/cla.log" | sed 's/^ *FAIL *//')"; fail=$((fail + 1))
+    fi
+    continue
+  fi
 
   # "tis" isn't booted (Entry 34): the kernel's own tis.rs, compiled on
   # the build machine, against model TPMs stricter than QEMU's.

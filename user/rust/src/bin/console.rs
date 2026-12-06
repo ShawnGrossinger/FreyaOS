@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! console — the console driver: draws the screen, as a process (Entry 20).
 //!
 //! The kernel lends it, through capabilities that init passes on

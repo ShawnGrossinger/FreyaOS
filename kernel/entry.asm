@@ -1,3 +1,4 @@
+; SPDX-License-Identifier: GPL-2.0-or-later
 ; ---------------------------------------------------------------------------
 ; entry.asm — 64-bit kernel entry stub + CPU exception stubs for FreyaOS
 ;

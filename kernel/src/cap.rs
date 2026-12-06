@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! cap.rs — capabilities: what a process may do, one slot at a time.
 //!
 //! Every process has a table of MAX_CAPS slots. A system call that acts on

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! power.rs — restarting and switching off, the proper way.
 //!
 //! Both are reached only through the Power capability (a process asks with

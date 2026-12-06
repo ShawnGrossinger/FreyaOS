@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 /* 
 /// DiskIO — Disk I/O abstraction for FreyaOS.
 ///

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! heap.rs — the kernel heap.
 //!
 //! Backs Rust's `alloc` crate (Box, Vec, String, BTreeMap, ...) for kernel

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 #![no_std]
 #![no_main]
 #![deny(unsafe_op_in_unsafe_fn)]

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! syscall.rs — how ring 3 asks the kernel for something.
 //!
 //! A process executes `syscall` with a number in RAX and arguments in RDI,

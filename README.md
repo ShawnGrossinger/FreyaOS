@@ -1,5 +1,7 @@
 # FreyaOS
 
+[![test](https://github.com/ShawnGrossinger/FreyaOS/actions/workflows/test.yml/badge.svg)](https://github.com/ShawnGrossinger/FreyaOS/actions/workflows/test.yml)
+
 FreyaOS is an operating system for x86-64 written from scratch, built around
 **zero ambient authority**: a program can do only what it has been handed a
 capability for. There is no root user, no global namespace to reach into, and
@@ -15,7 +17,8 @@ Bridge, 16 GB), booted from a USB stick.
 
 The design it is built toward, and the case that capability systems have
 been practical on ordinary hardware all along, is in the manifesto (see
-[Documentation](#documentation)).
+[Documentation](#documentation)). FreyaOS is free software, under the GNU
+GPL, version 2 or later (see [License and contributing](#license-and-contributing)).
 
 ## Status
 
@@ -37,10 +40,12 @@ been practical on ordinary hardware all along, is in the manifesto (see
 | Not yet | UEFI boot, disk, network, file system, memory that grows as a program runs, multiple CPUs |
 
 Every boot runs **107 self-tests** and shows the result on screen. `make test`
-checks the disk image and every `unsafe`'s reason, runs the kernel's TPM
-protocol against model chips stricter than QEMU's, and boots **48
-configurations** headless, four of them with an emulated TPM, checking each
-one (51 cases in all).
+checks the disk image, every `unsafe`'s reason and every source file's
+license line, runs the kernel's TPM protocol against model chips stricter
+than QEMU's, tests the bot that collects contributors' license agreements,
+and boots **48 configurations** headless, four of them with an emulated TPM,
+checking each one (53 cases in all). GitHub runs the same suite, and `make
+reproduce`, on every push.
 
 ## Design in brief
 
@@ -195,19 +200,25 @@ bootloader/UEFI/   placeholder for a later UEFI loader
 kernel/            Rust kernel: entry.asm, kernel.ld, src/*.rs
 user/              user programs in NASM (test programs)
 user/rust/         user programs in Rust (init; the console, PS/2 and mouse drivers; the shell; spin, crash, ticker, relay and hog), and their library with its allocator
-build/             Makefile, test.sh, write-usb.sh, reproduce.sh, unsafe_check.rs, audit_verify.rs, tis_check.rs
+build/             Makefile, test.sh, write-usb.sh, reproduce.sh, unsafe_check.rs, audit_verify.rs, tis_check.rs, cla_test.js
 docs/              the manifesto (the design) and the development journal
+docs/CLA/          the Contributor License Agreements, individual and entity
 rust-toolchain.toml the pinned compiler
+.github/workflows/ test.yml: make test and make reproduce on GitHub, for every push; cla.yml: the CLA check on pull requests
+.github/cla/       cla.js, the CLA check itself
+LICENSE            the GNU GPL, version 2 (FreyaOS: version 2 or later)
+CONTRIBUTING.md    how to contribute, and the CLA; SECURITY.md: how to report a vulnerability
 ```
 
 ## Building
 
 Needs NASM, `llvm-objcopy`, QEMU, and the Rust nightly the project is
 pinned to (`rust-toolchain.toml`: nightly-2026-04-03, rustc commit
-55e86c99) with `rust-src`. On Debian or Kali:
+55e86c99) with `rust-src`; and, for `make test`, swtpm and Node.js. On
+Debian or Kali:
 
 ```bash
-sudo apt install nasm llvm qemu-system-x86
+sudo apt install nasm llvm qemu-system-x86 swtpm swtpm-tools nodejs
 rustup toolchain install nightly-2026-04-03 --profile minimal --component rust-src
 ```
 
@@ -217,7 +228,7 @@ is. Then, from `build/`:
 ```bash
 make            # builds out/freya-os.img (1 MiB disk image); "make build" too
 make run        # boots it in QEMU, serial output in the terminal
-make test       # every test case, headless; expect "51 passed, 0 failed"
+make test       # every test case, headless; expect "53 passed, 0 failed"
 make unsafe     # every unsafe in the kernel, with its category and reason
 make reproduce  # builds a second copy elsewhere; the two images must match
 make verify-audit LOG=serial.log  # check an audit chain the kernel printed (FREYA_DEMO=audit_dump)
@@ -370,6 +381,12 @@ headless and checks its serial log:
   `audit` checking the anchors and the PCR read afresh; the whole chain
   rewritten to hide a change, which verifies on its own and which the TPM,
   the shell and the tool here each catch
+- `spdx` (Entry 36, not booted): every source file git tracks starts with
+  `SPDX-License-Identifier: GPL-2.0-or-later`
+- `cla` (Entry 36, not booted): `build/cla_test.js` runs the CLA check that
+  GitHub runs on pull requests, `.github/cla/cla.js`, against a pretend
+  GitHub: who is asked to sign, what counts as a signature, the record kept
+  when two runs write it at once, and a commit claiming someone else wrote it
 - `tis` (Entry 34, not booted): `build/tis_check.rs` runs the kernel's own
   `tis.rs` against four model TPMs, from one like QEMU's to one that takes a
   byte at a time, sets its status late, needs asking twice and answers
@@ -444,6 +461,25 @@ why. `TEXT_MODE=1 make usb DEV=/dev/sdX` writes a stick that always does.
   for it, what went wrong, lessons learned, and where the project stands
   against the manifesto.
 
+## License and contributing
+
+Copyright (C) 2026 Shawn Grossinger.
+
+FreyaOS is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free
+Software Foundation; either version 2 of the License, or (at your option)
+any later version. It is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See `LICENSE` for the
+license's text. Every source file says so in its first lines
+(`SPDX-License-Identifier: GPL-2.0-or-later`), and `make test` checks
+that it does.
+
+Contributions are welcome under a Contributor License Agreement
+(`docs/CLA/`), signed once, by a comment on your first pull request:
+`CONTRIBUTING.md` says how. To report a security problem privately, see
+`SECURITY.md`.
+
 ## Next
 
 The manifesto's Phase A is done: every frame has an identity, frames are
@@ -459,8 +495,19 @@ the T430's TPM is owned already; clearing it would be a lasting change.
 
 FreyaOS is meant for anyone, on many kinds of machines: x86-64 and ARM64,
 BIOS and UEFI, old hardware as well as new, with the same rules and the
-same External Witness everywhere. Entry 35 proposes writing that into the
-manifesto, with a new Phase P (Portability) before the Witness: the
-kernel split into a portable core and a part per architecture, a UEFI
-loader, and ARM64 in QEMU. The proposals are tracked changes in
-`docs/Manifesto v2.docx`, to be accepted or rejected there.
+same External Witness everywhere. Entry 35 wrote that into the manifesto
+(accepted, and applied in Entry 36), with a new Phase P (Portability)
+before the Witness: the kernel split into a portable core and a part per
+architecture, locks correct on more than one core, a UEFI loader, and
+ARM64 in QEMU.
+
+Phase P has begun: Entry 36 made the project ready for others (the license
+on every file, a contributor agreement to come, a security policy, and the
+test suite on GitHub). Next, in order: the repository as a Cargo workspace;
+one boot protocol from loader to kernel; programs loaded as modules instead
+of inside the kernel image; the x86-64 code behind an architecture
+boundary; locks and per-core data ready for several cores; the UEFI loader;
+a device manager in user space that gives each driver capabilities for its
+device; ARM64 in QEMU; the TPM behind an interface, with TPM 2.0. The
+External Witness's firmware can start alongside, once the Pico 2 boards are
+here.

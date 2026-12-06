@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! audit.rs — the kernel's audit chain (Entry 32; manifesto Section V,
 //! the first half of Phase B: the chain in software).
 //!

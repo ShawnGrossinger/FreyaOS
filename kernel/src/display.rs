@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! display.rs — the screen, in text mode or graphics mode.
 //!
 //! Stage 2 either leaves the BIOS's 80x25 VGA text mode or sets a VESA

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! cpu.rs — interrupt-flag helpers.
 //!
 //! With one CPU, "nobody else touches this while I do" means "no interrupt
